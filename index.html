@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾物 Shiwu — 校园二手，从身边开始</title>
+<meta name="description" content="拾物是为学生而生的校园二手平台。同校面交、免邮费、真人学生，让闲置在校园里流转起来。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23C73E1D'/%3E%3Cg stroke='white' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M30 32 L70 32'/%3E%3Cpath d='M30 50 L62 50'/%3E%3Cpath d='M30 68 L70 68'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#111;--paper:#fafaf8;--red:#C73E1D;--grey:#6b6b66;--line:#e6e4de}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(250,250,248,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.02em}
+.logo{width:32px;height:32px;border-radius:50%;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5px}
+.logo i{display:block;height:3px;background:#fff;border-radius:2px}
+.logo i:nth-child(1){width:16px}.logo i:nth-child(2){width:12px;margin-right:4px}.logo i:nth-child(3){width:16px}
+.nav nav{display:flex;gap:28px;font-size:15px;color:var(--grey)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:12px 26px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .15s,background .15s}
+.btn:hover{background:var(--red);transform:translateY(-1px)}
+.btn.small{padding:9px 20px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{padding:96px 0 72px;text-align:center}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.35em;color:var(--red);font-weight:700;margin-bottom:24px}
+.hero h1{font-size:clamp(44px,8vw,84px);line-height:1.12;font-weight:800;letter-spacing:.01em}
+.hero h1 .red{color:var(--red)}
+.hero p{margin:28px auto 40px;max-width:560px;font-size:18px;line-height:1.8;color:var(--grey)}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:clamp(28px,7vw,80px);padding:48px 0 8px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat b{font-size:32px;display:block}
+.stat span{font-size:13px;color:var(--grey);letter-spacing:.15em}
+section{padding:80px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head .kicker{margin-bottom:14px}
+.sec-head h2{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.25}
+.sec-head p{margin-top:16px;color:var(--grey);font-size:16px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.07)}
+.card .icon{width:48px;height:48px;border-radius:14px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:var(--grey);font-size:15px;line-height:1.75}
+.dark{background:var(--ink);color:#fff;border-radius:32px;margin:0 16px}
+.dark .sec-head p{color:#a8a8a2}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px}
+.step .num{font-size:15px;color:var(--red);font-weight:800;letter-spacing:.2em;margin-bottom:14px}
+.step h3{font-size:20px;margin-bottom:10px}
+.step p{color:#a8a8a2;line-height:1.75;font-size:15px}
+.app{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.phone{margin:0 auto;width:min(300px,80vw);aspect-ratio:9/19;background:#1c1c1a;border-radius:44px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.screen{height:100%;border-radius:34px;background:linear-gradient(180deg,#8FB8E0,#BFD6EC 42%,#E8EEF3 70%,#F7EFE2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#223}
+.screen .logo{width:76px;height:76px;gap:8px}
+.screen .logo i{height:7px}.screen .logo i:nth-child(1){width:38px}.screen .logo i:nth-child(2){width:29px;margin-right:9px}.screen .logo i:nth-child(3){width:38px}
+.screen b{font-size:30px;letter-spacing:.3em;margin-left:.3em}
+.screen span{font-size:13px;letter-spacing:.25em;color:#556}
+.badge{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;color:var(--grey);margin:0 8px 10px 0}
+.final{text-align:center;padding:110px 0}
+.final h2{font-size:clamp(34px,6vw,58px);font-weight:800;line-height:1.25;margin-bottom:20px}
+.final p{color:var(--grey);margin-bottom:38px;font-size:17px}
+footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--grey);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a:hover{color:var(--ink)}
+@media(max-width:720px){.nav nav{display:none}.app{grid-template-columns:1fr}.hero{padding:64px 0 48px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"><i></i><i></i><i></i></span>拾物</a>
+  <nav><a href="#why">为什么拾物</a><a href="#how">怎么用</a><a href="#app">App</a><a href="#join">加入我们</a></nav>
+  <a class="btn small" href="https://shiwumall.com">进入集市</a>
+</div></header>
+
+<div class="wrap hero">
+  <span class="kicker">SHIWU · CAMPUS MARKET</span>
+  <h1>校园二手<br>从<span class="red">身边</span>开始</h1>
+  <p>毕业季的书、闲置的耳机、只用过一次的球拍——与其堆在宿舍角落，不如让它在校园里找到下一个主人。拾物，同校面交，免邮费，见面验货。</p>
+  <div class="cta">
+    <a class="btn" href="https://shiwumall.com">逛逛集市 →</a>
+    <a class="btn ghost" href="#app">了解 App</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>同校</b><span>面交验货</span></div>
+    <div class="stat"><b>¥0</b><span>邮费与佣金</span></div>
+    <div class="stat"><b>学生</b><span>真人认证</span></div>
+  </div>
+</div>
+
+<section id="why"><div class="wrap">
+  <div class="sec-head"><span class="kicker">WHY SHIWU</span><h2>为学生而生<br>不为流量而生</h2>
+  <p>大平台太远、太杂、太贵。拾物只做一件事：让同一所学校的学生，安全方便地买卖闲置。</p></div>
+  <div class="grid">
+    <div class="card"><div class="icon">⌖</div><h3>同校面交</h3><p>买卖双方就在同一所学校，食堂门口、宿舍楼下，见面验货再付款，不怕货不对板。</p></div>
+    <div class="card"><div class="icon">¥</div><h3>零邮费零佣金</h3><p>不寄快递、不抽成。二手教材几块钱也能卖，省下的每一分都是学生的。</p></div>
+    <div class="card"><div class="icon">✓</div><h3>学生认证</h3><p>认证徽章只给真实在校学生。印泥红标记出现的地方，就是可以放心交易的地方。</p></div>
+    <div class="card"><div class="icon">♻</div><h3>让闲置流转</h3><p>一本书被三届学生用过，才是它最好的归宿。拾物让校园里的好东西一直用下去。</p></div>
+  </div>
+</div></section>
+
+<div class="dark"><section id="how"><div class="wrap">
+  <div class="sec-head"><span class="kicker">HOW IT WORKS</span><h2>三步，出一件闲置</h2></div>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><h3>拍照上架</h3><p>拍张照、写个价，一分钟发布到集市。同校同学立刻能刷到。</p></div>
+    <div class="step"><div class="num">02</div><h3>聊一聊</h3><p>买家直接联系你，约好在校园里见面的时间和地点。</p></div>
+    <div class="step"><div class="num">03</div><h3>面交完成</h3><p>当面验货、当面付款。没有物流、没有退货纠纷，干脆利落。</p></div>
+  </div>
+</div></section></div>
+
+<section id="app"><div class="wrap app">
+  <div>
+    <span class="kicker">SHIWU APP</span>
+    <h2 style="font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.25">拾物 App<br>正在路上</h2>
+    <p style="margin:20px 0 28px;color:var(--grey);font-size:16px;line-height:1.85">原生 iOS App 开发中：集市、发布、会员、排行榜，一个不落。在那之前，网页版集市已经开放，手机打开就能用；微信小程序也在筹备中。</p>
+    <div><span class="badge">iOS App · 开发中</span><span class="badge">微信小程序 · 筹备中</span><span class="badge">网页版 · 已上线</span></div>
+    <p style="margin-top:26px"><a class="btn" href="https://shiwumall.com">先用网页版 →</a></p>
+  </div>
+  <div class="phone"><div class="screen">
+    <span class="logo"><i></i><i></i><i></i></span><b>拾物</b><span>校园二手 · 同校面交</span>
+  </div></div>
+</div></section>
+
+<div class="wrap final" id="join">
+  <h2>你的闲置<br>是别人的宝贝</h2>
+  <p>现在就把第一件闲置挂上集市，或者去看看学长学姐留下了什么。</p>
+  <a class="btn" href="https://shiwumall.com">进入拾物集市 →</a>
+</div>
+
+<footer><div class="wrap foot">
+  <div><b style="color:var(--ink)">拾物 Shiwu</b><br>校园二手，从身边开始。</div>
+  <div><a href="https://shiwumall.com">集市</a> · <a href="#why">为什么拾物</a> · <a href="#app">App</a></div>
+  <div>© 2026 拾物 · shi5.xyz</div>
+</div></footer>
+</body>
+</html>
